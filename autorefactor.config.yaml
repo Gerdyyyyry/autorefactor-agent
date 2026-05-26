@@ -1,0 +1,31 @@
+scanner:
+  patterns:
+    - god-class
+    - long-method
+    - feature-envy
+    - dead-code
+    - circular-dependency
+  threshold: 0.7
+  max_file_size: 5000
+
+planner:
+  model: claude-sonnet-4
+  max_files_per_pr: 15
+  strategy: incremental
+  context_window: 200000
+
+refactorer:
+  model: mimo-v2.5-reasoning
+  temperature: 0.2
+  max_retries: 3
+  validate_syntax: true
+
+reviewer:
+  model: deepseek-v3
+  strict_mode: true
+  check_breaking_changes: true
+
+tester:
+  coverage_threshold: 85
+  regression_check: true
+  timeout_ms: 30000
